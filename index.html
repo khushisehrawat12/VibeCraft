@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCraft | Your Vision, Our Creativity.</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter, Cormorant Garamond & Great Vibes for Script Brand Accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141418',
+            charcoalLight: '#1C1C22',
+            gold: '#DFC77B',
+            goldDark: '#C5AC5E',
+            lavender: '#B98BB8',
+            lavenderLight: '#D2A9D1',
+            ivory: '#F8F6F2',
+            muted: '#A3A09B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 28px rgba(223, 199, 123, 0.14)',
+            'lavender-glow': '0 0 28px rgba(185, 139, 184, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0D;
+      color: #F8F6F2;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Smooth page fade transition */
+    .page-view {
+      display: none;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle ambient background gradients */
+    .ambient-glow-gold {
+      background: radial-gradient(circle, rgba(223, 199, 123, 0.08) 0%, rgba(11, 11, 13, 0) 70%);
+    }
+    .ambient-glow-lavender {
+      background: radial-gradient(circle, rgba(185, 139, 184, 0.08) 0%, rgba(11, 11, 13, 0) 70%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #DFC77B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-lavender/30 selection:text-ivory antialiased">
+
+  <!-- Toast Notification Box (replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-charcoal border border-gold/50 text-ivory px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0"></i>
+      <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo + Name -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <!-- Miniature SVG Emblem matching the VibeCraft Logo -->
+          <div class="w-11 h-11 rounded-full bg-black border border-gold/40 flex items-center justify-center overflow-hidden shadow-gold-glow group-hover:border-gold transition-colors">
+            <svg viewBox="0 0 120 120" class="w-10 h-10" aria-hidden="true">
+              <!-- Double Gold Brush Ring -->
+              <circle cx="62" cy="60" r="46" fill="none" stroke="#DFC77B" stroke-width="2.6" />
+              <circle cx="60" cy="61" r="44" fill="none" stroke="#DFC77B" stroke-width="1.3" stroke-dasharray="190 45" />
+              <!-- Botanical Lavender Accent Left -->
+              <path d="M 46 104 C 22 92, 13 62, 26 26" fill="none" stroke="#9D6B9C" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="23" cy="34" r="3" fill="#B98BB8" />
+              <circle cx="18" cy="48" r="3.4" fill="#B98BB8" />
+              <circle cx="17" cy="64" r="3.8" fill="#B98BB8" />
+              <circle cx="22" cy="80" r="4.2" fill="#B98BB8" />
+              <circle cx="33" cy="95" r="4.5" fill="#B98BB8" />
+              <circle cx="27" cy="56" r="2.6" fill="#C99EC8" />
+              <circle cx="29" cy="73" r="3.1" fill="#C99EC8" />
+              <!-- Stylized VC Monogram -->
+              <text x="62" y="68" text-anchor="middle" fill="#B98BB8" font-family="'Great Vibes', cursive" font-size="34">VC</text>
+            </svg>
+          </div>
+          <div>
+            <span class="font-script text-3xl text-lavender tracking-wide block leading-none">VibeCraft</span>
+            <span class="text-[9px] uppercase tracking-[0.22em] text-gold/80 font-medium block mt-0.5">Creative Studio</span>
+          </div>
+        </button>
+
+        <!-- Desktop 5-Page Navigation -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-gold bg-gold/10 border border-gold/30">
+            Home
+          </button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-ivory/80 hover:text-gold hover:bg-charcoal">
+            About Us
+          </button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-ivory/80 hover:text-gold hover:bg-charcoal">
+            Services
+          </button>
+          <button data-nav="process" onclick="navigateTo('process')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-ivory/80 hover:text-gold hover:bg-charcoal">
+            Our Process
+          </button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-ivory/80 hover:text-gold hover:bg-charcoal">
+            Contact &amp; Enquiry
+          </button>
+        </nav>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden md:flex items-center">
+          <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-goldDark transition-all shadow-gold-glow">
+            <span>Enquire Now</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+                  class="p-2.5 rounded-xl bg-charcoal border border-gold/25 text-gold hover:bg-charcoalLight focus:outline-none">
+            <i id="menu-icon-open" data-lucide="menu" class="w-6 h-6"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-gold/20 px-4 pt-3 pb-6 space-y-2">
+      <button data-nav-mobile="home" onclick="navigateTo('home')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-gold/15 text-gold border border-gold/30">
+        Home
+      </button>
+      <button data-nav-mobile="about" onclick="navigateTo('about')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-ivory/85 hover:bg-obsidian/60">
+        About Us
+      </button>
+      <button data-nav-mobile="services" onclick="navigateTo('services')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-ivory/85 hover:bg-obsidian/60">
+        Services
+      </button>
+      <button data-nav-mobile="process" onclick="navigateTo('process')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-ivory/85 hover:bg-obsidian/60">
+        Our Process
+      </button>
+      <button data-nav-mobile="contact" onclick="navigateTo('contact')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-ivory/85 hover:bg-obsidian/60">
+        Contact &amp; Enquiry
+      </button>
+      <div class="pt-3">
+        <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+           class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gold text-obsidian font-semibold text-sm">
+          <span>Business Enquiry Form</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER (5 PAGES)
+  ========================================================== -->
+  <main class="flex-grow relative">
+    <!-- Ambient Decorative Glows -->
+    <div class="pointer-events-none fixed top-20 left-1/4 w-96 h-96 ambient-glow-gold -z-10"></div>
+    <div class="pointer-events-none fixed bottom-10 right-1/4 w-96 h-96 ambient-glow-lavender -z-10"></div>
+
+    <!-- =======================================================
+         PAGE 1: HOME
+    ======================================================== -->
+    <section id="page-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Column: Brand Copy & CTAs -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal border border-lavender/35 text-lavender text-xs font-medium tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              Digital Branding &amp; Social Media Agency
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold text-ivory leading-[1.12]">
+              Elevating Brands Through <span class="text-gold italic">Thoughtful</span> Design &amp; <span class="text-lavender">Digital Strategy</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              At <strong class="text-ivory font-medium">VibeCraft</strong>, we bring your brand story to life. From scroll-stopping reels and daily social media management to high-converting Meta ads and bespoke websites—we craft every pixel with intention.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gold text-obsidian font-semibold text-sm tracking-wide hover:bg-goldDark transition-all shadow-gold-glow">
+                <span>Fill Business Enquiry Form</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <button onclick="navigateTo('services')"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-charcoal text-ivory border border-gold/30 hover:border-gold hover:text-gold font-medium text-sm transition-all">
+                <span>Explore Our 7 Services</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-lavender"></i>
+              </button>
+            </div>
+
+            <!-- Quick Trust Strip -->
+            <div class="pt-6 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="text-xl sm:text-2xl font-serif font-bold text-gold">7+</p>
+                <p class="text-xs text-muted mt-0.5">Core Digital Services</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-serif font-bold text-lavender">360°</p>
+                <p class="text-xs text-muted mt-0.5">Brand &amp; Social Growth</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-serif font-bold text-ivory">100%</p>
+                <p class="text-xs text-muted mt-0.5">Tailored Creativity</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Signature VibeCraft Logo Showcase -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[390px] aspect-square rounded-3xl bg-[#000000] border border-gold/35 p-5 sm:p-7 shadow-2xl shadow-gold/10 flex items-center justify-center group">
+              <!-- Corner Accents -->
+              <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold/60 rounded-tl-lg"></div>
+              <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-lavender/60 rounded-br-lg"></div>
+
+              <!-- High-Craft SVG & Fallback Image Emblem matching uploaded VibeCraft Logo -->
+              <div class="relative w-full h-full flex items-center justify-center">
+                <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-lg transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="VibeCraft Logo - Your Vision, Our Creativity.">
+                  <defs>
+                    <radialGradient id="berryGrad" cx="35%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#D7B2D6" />
+                      <stop offset="65%" stop-color="#B98BB8" />
+                      <stop offset="100%" stop-color="#875986" />
+                    </radialGradient>
+                    <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#EAD692" />
+                      <stop offset="50%" stop-color="#DFC77B" />
+                      <stop offset="100%" stop-color="#BFA352" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Pure Black Backdrop -->
+                  <rect width="500" height="500" rx="24" fill="#000000" />
+
+                  <!-- Organic Double Gold Ring -->
+                  <circle cx="258" cy="245" r="185" fill="none" stroke="url(#goldRingGrad)" stroke-width="6.5" />
+                  <circle cx="253" cy="248" r="179" fill="none" stroke="url(#goldRingGrad)" stroke-width="3.5" stroke-dasharray="680 140 240 90" />
+                  <path d="M 190 66 A 188 188 0 0 1 325 74" fill="none" stroke="#EAD692" stroke-width="5" stroke-linecap="round" />
+
+                  <!-- Botanical Lavender Branch on Left Arc -->
+                  <g stroke="#9B6A9A" stroke-linecap="round" fill="none">
+                    <!-- Main curved stem -->
+                    <path d="M 222 428 C 110 398, 52 275, 102 106" stroke-width="3.2" />
+                    <!-- Secondary twigs -->
+                    <path d="M 178 413 C 145 415, 120 428, 105 442" stroke-width="2.2" />
+                    <path d="M 145 392 C 110 385, 84 392, 68 404" stroke-width="2.2" />
+                    <path d="M 116 360 C 86 346, 65 348, 48 354" stroke-width="2" />
+                    <path d="M 96 322 C 70 302, 54 298, 38 302" stroke-width="2" />
+                    <path d="M 85 278 C 66 258, 56 248, 44 246" stroke-width="1.8" />
+                    <path d="M 83 232 C 68 212, 62 198, 54 190" stroke-width="1.8" />
+                    <path d="M 88 188 C 76 168, 74 152, 70 140" stroke-width="1.6" />
+                    <path d="M 96 146 C 90 128, 92 114, 94 100" stroke-width="1.5" />
+                    <!-- Inner twigs -->
+                    <path d="M 164 405 C 155 385, 162 372, 174 366" stroke-width="1.8" />
+                    <path d="M 122 368 C 122 346, 132 336, 144 332" stroke-width="1.8" />
+                    <path d="M 95 316 C 102 294, 114 286, 124 282" stroke-width="1.6" />
+                    <path d="M 85 256 C 96 238, 106 232, 116 230" stroke-width="1.6" />
+                    <path d="M 90 198 C 102 182, 112 178, 120 176" stroke-width="1.5" />
+                  </g>
+
+                  <!-- Lavender Botanical Berries -->
+                  <g fill="url(#berryGrad)">
+                    <!-- Lower larger berries -->
+                    <circle cx="158" cy="442" r="12.5" />
+                    <circle cx="110" cy="436" r="13" />
+                    <circle cx="72" cy="404" r="11.5" />
+                    <circle cx="132" cy="406" r="10.5" />
+                    <circle cx="176" cy="366" r="8.5" />
+                    <circle cx="48" cy="354" r="10" />
+                    <circle cx="94" cy="364" r="11" />
+                    <circle cx="144" cy="332" r="8.5" />
+                    <!-- Mid berries -->
+                    <circle cx="38" cy="302" r="8.5" />
+                    <circle cx="74" cy="316" r="9.5" />
+                    <circle cx="122" cy="282" r="7.5" />
+                    <circle cx="44" cy="246" r="7.5" />
+                    <circle cx="72" cy="264" r="8" />
+                    <circle cx="114" cy="230" r="6.8" />
+                    <!-- Upper delicate berries -->
+                    <circle cx="52" cy="192" r="6.8" />
+                    <circle cx="76" cy="212" r="7" />
+                    <circle cx="68" cy="142" r="6" />
+                    <circle cx="90" cy="166" r="6.5" />
+                    <circle cx="118" cy="176" r="5.8" />
+                    <circle cx="88" cy="108" r="5.5" />
+                    <circle cx="104" cy="128" r="5.5" />
+                    <circle cx="102" cy="96" r="4.8" />
+                  </g>
+
+                  <!-- Calligraphy Script Brand Title: VibeCraft -->
+                  <text x="272" y="255" text-anchor="middle" fill="#B98BB8" font-family="'Great Vibes', cursive" font-size="116" letter-spacing="1">
+                    VibeCraft
+                  </text>
+
+                  <!-- Tagline: YOUR VISION, OUR CREATIVITY. -->
+                  <text x="266" y="308" text-anchor="middle" fill="#F8F6F2" font-family="'Inter', sans-serif" font-size="15.5" font-weight="400" letter-spacing="3.5">
+                    YOUR VISION, OUR
+                  </text>
+                  <text x="266" y="332" text-anchor="middle" fill="#F8F6F2" font-family="'Inter', sans-serif" font-size="15.5" font-weight="400" letter-spacing="3.5">
+                    CREATIVITY.
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Core Value Propositions Section -->
+      <div class="bg-charcoal/70 border-y border-gold/15 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Why Partner With VibeCraft</span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-ivory mt-2">
+              Where Strategy Meets Aesthetic Craftsmanship
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Pillar 1 -->
+            <div class="bg-obsidian border border-gold/20 rounded-2xl p-7 hover:border-gold/50 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                <i data-lucide="palette" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-2.5">Distinctive Brand Aesthetics</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                We create cohesive visual identities, custom graphics, and edited reels that ensure your brand stands out effortlessly across every feed.
+              </p>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-obsidian border border-lavender/20 rounded-2xl p-7 hover:border-lavender/50 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-lavender/10 border border-lavender/30 flex items-center justify-center text-lavender mb-5">
+                <i data-lucide="calendar-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-2.5">Consistent Daily Presence</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Never worry about missed schedules. Our daily social media posting and end-to-end account management keep your audience engaged year-round.
+              </p>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-obsidian border border-gold/20 rounded-2xl p-7 hover:border-gold/50 transition-all">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-5">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-2.5">Performance-Driven Growth</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                From targeted Meta Ads campaigns to conversion-focused website design, we align creative storytelling with measurable business growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Teaser Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="bg-gradient-to-r from-charcoal via-charcoalLight to-charcoal border border-gold/30 rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="space-y-3 text-center lg:text-left max-w-2xl">
+            <span class="font-script text-3xl text-lavender">Your Vision, Our Creativity.</span>
+            <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-ivory">
+              Ready to Transform Your Digital Presence?
+            </h3>
+            <p class="text-sm sm:text-base text-muted">
+              Explore our complete suite of 7 creative and digital marketing services, or submit your project details directly through our Business Enquiry Form.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 shrink-0">
+            <button onclick="navigateTo('services')" class="px-6 py-3.5 rounded-full bg-obsidian border border-lavender/40 text-lavender hover:bg-lavender hover:text-obsidian font-medium text-sm transition-all">
+              View All Services
+            </button>
+            <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+               class="px-6 py-3.5 rounded-full bg-gold text-obsidian hover:bg-goldDark font-semibold text-sm transition-all text-center">
+              Start an Enquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 2: ABOUT US
+    ======================================================== -->
+    <section id="page-about" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Header -->
+        <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-lavender">About VibeCraft</span>
+          <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-ivory">
+            Crafting Digital Stories With <span class="text-gold italic">Heart &amp; Precision</span>
+          </h1>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Built on the philosophy of <span class="text-ivory font-medium">“Your Vision, Our Creativity,”</span> VibeCraft is a dedicated creative and digital marketing studio helping businesses build authentic, memorable online brands.
+          </p>
+        </div>
+
+        <!-- Story + Values Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch mb-16">
+          <div class="lg:col-span-7 bg-charcoal border border-gold/20 rounded-3xl p-8 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 text-gold text-sm font-medium">
+                <i data-lucide="feather" class="w-4 h-4"></i>
+                <span>Our Story &amp; Creative Philosophy</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-ivory">
+                Turning Ideas Into Scroll-Stopping Experiences
+              </h2>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                In today’s fast-moving digital landscape, having a great product or service is only half the journey—how you present it to the world defines your growth. VibeCraft was founded to bridge the gap between a business owner’s vision and high-impact digital execution.
+              </p>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                Whether we are designing a brand’s visual identity, editing dynamic short-form reels, managing daily social calendars, running targeted Meta Ads, or building modern websites, we treat every brand as our own.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="font-script text-3xl text-lavender">VibeCraft Studio</span>
+                <p class="text-xs text-muted">Creative &amp; Digital Solutions</p>
+              </div>
+              <button onclick="navigateTo('contact')" class="inline-flex items-center gap-2 text-sm font-medium text-gold hover:underline">
+                <span>Connect With Our Team</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mission & Vision Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="flex-1 bg-charcoal border border-lavender/25 rounded-3xl p-8 space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-lavender/15 text-lavender flex items-center justify-center">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-serif font-semibold text-ivory">Our Mission</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                To empower startups, creators, and established businesses with accessible, high-craft digital design, consistent social media storytelling, and result-oriented marketing strategies.
+              </p>
+            </div>
+
+            <div class="flex-1 bg-charcoal border border-gold/25 rounded-3xl p-8 space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-serif font-semibold text-ivory">Our Vision</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                To become a trusted creative partner known for blending timeless aesthetic elegance with modern digital innovation—turning every client’s vision into measurable brand resonance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Pillars of Why Choose Us -->
+        <div class="bg-charcoal/50 border border-white/10 rounded-3xl p-8 sm:p-10">
+          <h3 class="text-2xl font-serif font-semibold text-ivory text-center mb-8">What Sets VibeCraft Apart</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-5 rounded-2xl bg-obsidian border border-gold/15">
+              <span class="text-gold font-serif text-2xl font-bold">01.</span>
+              <h4 class="text-base font-semibold text-ivory mt-2 mb-1">All-In-One Creative Hub</h4>
+              <p class="text-xs text-muted leading-relaxed">Design, video editing, copywriting, ads, and web development seamlessly aligned under one roof.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian border border-lavender/15">
+              <span class="text-lavender font-serif text-2xl font-bold">02.</span>
+              <h4 class="text-base font-semibold text-ivory mt-2 mb-1">Bespoke Brand Voice</h4>
+              <p class="text-xs text-muted leading-relaxed">No cookie-cutter templates. Every post, reel, and webpage is tailored to your unique audience.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian border border-gold/15">
+              <span class="text-gold font-serif text-2xl font-bold">03.</span>
+              <h4 class="text-base font-semibold text-ivory mt-2 mb-1">Reliable Consistency</h4>
+              <p class="text-xs text-muted leading-relaxed">Structured content calendars and timely deliveries so your brand stays active and relevant daily.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian border border-lavender/15">
+              <span class="text-lavender font-serif text-2xl font-bold">04.</span>
+              <h4 class="text-base font-semibold text-ivory mt-2 mb-1">Transparent Collaboration</h4>
+              <p class="text-xs text-muted leading-relaxed">Direct communication, clear milestones, and collaborative revisions at every stage.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 3: SERVICES (ALL 7 SERVICES)
+    ======================================================== -->
+    <section id="page-services" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Header -->
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Our Expertise</span>
+          <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-ivory">
+            Creative &amp; Digital <span class="text-lavender italic">Services</span>
+          </h1>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Comprehensive creative solutions designed to elevate your brand identity, captivate your audience, and accelerate your online growth.
+          </p>
+        </div>
+
+        <!-- 7 Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          
+          <!-- Service 1: Social Media Management -->
+          <div class="group bg-charcoal border border-gold/20 hover:border-gold/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/10 border border-gold/30 text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                  <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-gold/60">01</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Social Media Management</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Complete end-to-end management of your social media handles—including profile optimization, content planning, scheduling, audience engagement, and monthly growth insights.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold">
+              <span>Instagram • LinkedIn • Facebook</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 2: Creative Graphic Designing -->
+          <div class="group bg-charcoal border border-lavender/20 hover:border-lavender/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-lavender/10 border border-lavender/30 text-lavender group-hover:bg-lavender group-hover:text-obsidian transition-colors">
+                  <i data-lucide="palette" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-lavender/60">02</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Creative Graphic Designing</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Aesthetic brand visuals, carousels, promotional banners, brochures, flyers, and custom social media templates crafted with balanced typography and color harmony.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-lavender">
+              <span>Brand Visuals • Carousels • Banners</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 3: Reels & Video Editing -->
+          <div class="group bg-charcoal border border-gold/20 hover:border-gold/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/10 border border-gold/30 text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                  <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-gold/60">03</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Reels &amp; Video Editing</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                High-retention short-form video editing for Instagram Reels and Shorts—featuring dynamic cuts, clean motion captions, trending audio sync, and smooth transitions.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold">
+              <span>Reels • Shorts • Promo Edits</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 4: Content Creation -->
+          <div class="group bg-charcoal border border-lavender/20 hover:border-lavender/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-lavender/10 border border-lavender/30 text-lavender group-hover:bg-lavender group-hover:text-obsidian transition-colors">
+                  <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-lavender/60">04</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Content Creation</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Strategic storytelling, hook-driven video scripts, persuasive captions, and branded content concepts designed to educate, inspire, and convert your followers.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-lavender">
+              <span>Scripting • Copywriting • Concepts</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 5: Daily Social Media Posts -->
+          <div class="group bg-charcoal border border-gold/20 hover:border-gold/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/10 border border-gold/30 text-gold group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                  <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-gold/60">05</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Daily Social Media Posts</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Consistent, on-brand daily creatives, festival greetings, product highlights, and interactive stories that keep your business top-of-mind every single day.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gold">
+              <span>30-Day Calendars • Stories • Feeds</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 6: Meta Ads & Digital Marketing -->
+          <div class="group bg-charcoal border border-lavender/20 hover:border-lavender/60 rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-13 h-13 p-3.5 rounded-2xl bg-lavender/10 border border-lavender/30 text-lavender group-hover:bg-lavender group-hover:text-obsidian transition-colors">
+                  <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono text-lavender/60">06</span>
+              </div>
+              <h3 class="text-xl font-semibold text-ivory mb-3">Meta Ads &amp; Digital Marketing</h3>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Targeted Facebook &amp; Instagram ad campaigns built for lead generation, brand reach, and sales—complete with ad creatives, audience targeting, and optimization.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-lavender">
+              <span>Lead Gen • Brand Reach • Ad Creatives</span>
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Service 7: Website Design (Full-width feature card on lg) -->
+          <div class="md:col-span-2 lg:col-span-3 group bg-gradient-to-br from-charcoal via-charcoalLight to-charcoal border border-gold/35 hover:border-gold rounded-3xl p-8 sm:p-9 transition-all duration-300 shadow-gold-glow">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex items-start gap-5">
+                <div class="w-14 h-14 p-3.5 rounded-2xl bg-gold/15 border border-gold/40 text-gold shrink-0">
+                  <i data-lucide="globe" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-mono text-gold">07</span>
+                    <span class="text-xs uppercase tracking-widest text-lavender font-semibold">Digital Flagship</span>
+                  </div>
+                  <h3 class="text-2xl font-semibold text-ivory">Website Design</h3>
+                  <p class="text-sm sm:text-base text-muted max-w-3xl leading-relaxed">
+                    Modern, mobile-responsive, and visually refined websites tailored to showcase your brand identity, highlight your offerings, and convert visitors into loyal clients.
+                  </p>
+                </div>
+              </div>
+              <div class="shrink-0">
+                <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-sm hover:bg-goldDark transition-all">
+                  <span>Request a Quote</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 4: OUR PROCESS
+    ======================================================== -->
+    <section id="page-process" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Header -->
+        <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-lavender">How We Work</span>
+          <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-ivory">
+            From Your Vision to <span class="text-gold italic">Digital Reality</span>
+          </h1>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Our streamlined 4-step workflow ensures every campaign, graphic, reel, and website is delivered smoothly, on time, and aligned with your brand goals.
+          </p>
+        </div>
+
+        <!-- 4-Step Workflow Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 mb-20">
+          
+          <!-- Step 1 -->
+          <div class="relative bg-charcoal border border-gold/25 rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold tracking-wider">STEP 01</span>
+              <i data-lucide="search" class="w-5 h-5 text-gold"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-ivory">Discovery &amp; Enquiry</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Submit your requirements via our Business Enquiry Form. We review your brand goals, target audience, and preferred services to craft a tailored roadmap.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative bg-charcoal border border-lavender/25 rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3.5 py-1 rounded-full bg-lavender/15 text-lavender text-xs font-bold tracking-wider">STEP 02</span>
+              <i data-lucide="layers" class="w-5 h-5 text-lavender"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-ivory">Creative Strategy</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We establish your visual direction, content calendar, reel scripts, ad funnel, or website wireframe—ensuring cohesive storytelling before production begins.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative bg-charcoal border border-gold/25 rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold tracking-wider">STEP 03</span>
+              <i data-lucide="wand-2" class="w-5 h-5 text-gold"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-ivory">Design &amp; Production</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Our creative team crafts your graphics, edits engaging reels, writes compelling captions, and builds your digital assets with meticulous attention to detail.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative bg-charcoal border border-lavender/25 rounded-3xl p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3.5 py-1 rounded-full bg-lavender/15 text-lavender text-xs font-bold tracking-wider">STEP 04</span>
+              <i data-lucide="rocket" class="w-5 h-5 text-lavender"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-ivory">Launch &amp; Growth</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              We publish daily posts, launch targeted Meta Ads, or deploy your website—continuously refining performance to maximize your reach and conversions.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-10">
+            <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Common Questions</span>
+            <h2 class="text-3xl font-serif font-semibold text-ivory mt-2">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="space-y-4" id="faq-container">
+            <!-- FAQ 1 -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                <span class="font-medium text-ivory text-sm sm:text-base">How do I get started with VibeCraft?</span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/5 pt-3">
+                Simply click on our <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer" class="text-gold underline">Business Enquiry Form</a>, select the services you need, and share a few details about your brand. Our team will reach out promptly via email or phone to discuss the next steps.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                <span class="font-medium text-ivory text-sm sm:text-base">Can I combine multiple services into a custom monthly package?</span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/5 pt-3">
+                Yes! Many of our clients combine Daily Social Media Posts, Reels Editing, and Meta Ads into a single monthly growth package tailored to their budget and objectives.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                <span class="font-medium text-ivory text-sm sm:text-base">Do you work with new startups as well as established businesses?</span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/5 pt-3">
+                Absolutely. Whether you are launching a brand-new venture from scratch or scaling an established business online, we adapt our creative and marketing strategy to fit your stage of growth.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
+              <button onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                <span class="font-medium text-ivory text-sm sm:text-base">How can I contact VibeCraft directly?</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-gold transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-white/5 pt-3">
+                You can email us anytime at <span class="text-ivory">vibecraft0311@gmail.com</span>, message us on Instagram (<span class="text-lavender">@vibecraft0311</span>), connect on LinkedIn, or fill out our official Google Business Enquiry Form.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 5: CONTACT & ENQUIRY
+    ======================================================== -->
+    <section id="page-contact" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Header -->
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Get In Touch</span>
+          <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-ivory">
+            Let’s Bring Your <span class="text-lavender italic">Vision</span> to Life
+          </h1>
+          <p class="text-muted text-base sm:text-lg leading-relaxed">
+            Ready to elevate your brand? Fill out our official Business Enquiry Form or connect with VibeCraft directly through email and social channels.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Left 7 Cols: Official Business Enquiry Form Spotlight -->
+          <div class="lg:col-span-7 bg-gradient-to-br from-charcoal via-charcoalLight to-obsidian border border-gold/40 rounded-3xl p-8 sm:p-11 flex flex-col justify-between shadow-gold-glow">
+            <div class="space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-wider">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                <span>Official Onboarding</span>
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-ivory">
+                Business Enquiry Form
+              </h2>
+
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                Tell us about your brand, select the services you are interested in (Social Media Management, Graphic Design, Reels Editing, Content Creation, Daily Posts, Meta Ads, or Website Design), and our team will prepare a customized plan for you.
+              </p>
+
+              <ul class="space-y-3 pt-2 text-sm text-ivory/90">
+                <li class="flex items-center gap-3">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0"></i>
+                  <span>Quick 2-minute form submission</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-lavender shrink-0"></i>
+                  <span>Tailored service &amp; pricing recommendations</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0"></i>
+                  <span>Direct response from the VibeCraft team</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-8 mt-8 border-t border-white/10">
+              <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold text-obsidian font-bold text-sm sm:text-base hover:bg-goldDark transition-all shadow-lg">
+                <span>Open Business Enquiry Form</span>
+                <i data-lucide="external-link" class="w-5 h-5"></i>
+              </a>
+              <p class="text-xs text-muted mt-3">
+                Opens in Google Forms: <span class="text-ivory/70 break-all">https://forms.gle/Tk83NQBXciTtHKxVA</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Direct Contact Cards -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+            
+            <!-- Email Card -->
+            <div class="bg-charcoal border border-gold/25 hover:border-gold/60 rounded-3xl p-6 transition-all">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-gold font-semibold">Email Us</span>
+                    <a href="mailto:vibecraft0311@gmail.com" class="block text-base sm:text-lg font-medium text-ivory hover:text-gold transition-colors break-all mt-0.5">
+                      vibecraft0311@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button onclick="copyEmail()" title="Copy Email Address"
+                        class="p-2.5 rounded-xl bg-obsidian border border-white/10 text-muted hover:text-gold hover:border-gold/40 transition-colors shrink-0">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Instagram Card -->
+            <a href="https://www.instagram.com/vibecraft0311/" target="_blank" rel="noopener noreferrer"
+               class="group bg-charcoal border border-lavender/25 hover:border-lavender/60 rounded-3xl p-6 transition-all block">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-lavender/10 border border-lavender/30 text-lavender flex items-center justify-center shrink-0 group-hover:bg-lavender group-hover:text-obsidian transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-lavender font-semibold">Instagram</span>
+                    <p class="text-base sm:text-lg font-medium text-ivory mt-0.5">@vibecraft0311</p>
+                    <p class="text-xs text-muted mt-0.5">Follow our creative updates &amp; reels</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted group-hover:text-lavender transition-colors"></i>
+              </div>
+            </a>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/vibecraft-solution-b33024449/" target="_blank" rel="noopener noreferrer"
+               class="group bg-charcoal border border-gold/25 hover:border-gold/60 rounded-3xl p-6 transition-all block">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/30 text-gold flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect width="4" height="12" x="2" y="9"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-gold font-semibold">LinkedIn</span>
+                    <p class="text-base sm:text-lg font-medium text-ivory mt-0.5">VibeCraft Solution</p>
+                    <p class="text-xs text-muted mt-0.5">Connect with us professionally</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted group-hover:text-gold transition-colors"></i>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (PRESENT ON ALL 5 PAGES)
+  ========================================================== -->
+  <footer class="bg-charcoal border-t border-gold/20 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-script text-4xl text-lavender">VibeCraft</span>
+          </div>
+          <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium">
+            YOUR VISION, OUR CREATIVITY.
+          </p>
+          <p class="text-sm text-muted max-w-sm leading-relaxed">
+            A modern creative and digital marketing studio specializing in social media management, graphic design, reels editing, content creation, Meta ads, and web design.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://www.instagram.com/vibecraft0311/" target="_blank" rel="noopener noreferrer" aria-label="VibeCraft Instagram"
+               class="w-10 h-10 rounded-full bg-obsidian border border-lavender/30 text-lavender hover:bg-lavender hover:text-obsidian flex items-center justify-center transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/vibecraft-solution-b33024449/" target="_blank" rel="noopener noreferrer" aria-label="VibeCraft LinkedIn"
+               class="w-10 h-10 rounded-full bg-obsidian border border-gold/30 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="mailto:vibecraft0311@gmail.com" aria-label="Email VibeCraft"
+               class="w-10 h-10 rounded-full bg-obsidian border border-ivory/25 text-ivory hover:border-gold hover:text-gold flex items-center justify-center transition-all">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links (5 Pages) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-muted">
+            <li><button onclick="navigateTo('home')" class="hover:text-ivory transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-ivory transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-ivory transition-colors">Services</button></li>
+            <li><button onclick="navigateTo('process')" class="hover:text-ivory transition-colors">Our Process</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-ivory transition-colors">Contact &amp; Enquiry</button></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Enquiry Link -->
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-lavender">Start a Project</h4>
+          <p class="text-sm text-muted">
+            Have a project in mind? Reach out via email or fill out our official enquiry form.
+          </p>
+          <div class="space-y-2 text-sm">
+            <a href="mailto:vibecraft0311@gmail.com" class="flex items-center gap-2 text-ivory hover:text-gold transition-colors">
+              <i data-lucide="mail" class="w-4 h-4 text-gold"></i>
+              <span>vibecraft0311@gmail.com</span>
+            </a>
+          </div>
+          <div class="pt-1">
+            <a href="https://forms.gle/Tk83NQBXciTtHKxVA" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-goldDark transition-all">
+              <span>Business Enquiry Form</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <p>&copy; <span id="year"></span> VibeCraft. All rights reserved.</p>
+        <p class="text-ivory/60">Your Vision, Our Creativity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE NAVIGATION & UTILITY SCRIPT
+  ========================================================== -->
+  <script>
+    // Initialize Lucide icons & current year
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+    // 5-Page SPA Router
+    function navigateTo(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page-view');
+      pages.forEach(page => page.classList.remove('active'));
+
+      // Show selected page
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+
+      // Update Desktop Nav Active State
+      const desktopBtns = document.querySelectorAll('.nav-btn');
+      desktopBtns.forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.className = 'nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-gold bg-gold/10 border border-gold/30';
+        } else {
+          btn.className = 'nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-ivory/80 hover:text-gold hover:bg-charcoal';
+        }
+      });
+
+      // Update Mobile Nav Active State
+      const mobileBtns = document.querySelectorAll('.mobile-nav-btn');
+      mobileBtns.forEach(btn => {
+        if (btn.getAttribute('data-nav-mobile') === pageId) {
+          btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-gold/15 text-gold border border-gold/30';
+        } else {
+          btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-ivory/85 hover:bg-obsidian/60';
+        }
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Hamburger Toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(index) {
+      const answers = document.querySelectorAll('.faq-answer');
+      const icons = document.querySelectorAll('.faq-icon');
+
+      answers.forEach((ans, i) => {
+        if (i === index) {
+          ans.classList.toggle('hidden');
+          icons[i].classList.toggle('rotate-180');
+        } else {
+          ans.classList.add('hidden');
+          icons[i].classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // Copy Email Helper (using execCommand for iframe compatibility)
+    function copyEmail() {
+      const email = 'vibecraft0311@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied: vibecraft0311@gmail.com');
+      } catch (err) {
+        showToast('Email: vibecraft0311@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Custom Toast Notification
+    let toastTimeout;
+    function showToast(msg) {
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+
+      toastBox.classList.remove('translate-y-24', 'opacity-0');
+      toastBox.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add('translate-y-24', 'opacity-0');
+        toastBox.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
